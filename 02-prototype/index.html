@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juno Seat Brief prototype</title>
+<meta name="claude:search" content="A low-fidelity prototype of a weekly Seat Brief that an AI assistant sends as a chat direct message. The reader routes decisions to owners, confirms unconfirmed items, and marks what was new, while a counter checks one test assumption. Plain grayscale chat layout with one mint accent, like a Slack message mockup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f4,#111);--card:light-dark(#fff,#1b1b1b);--ink:light-dark(#000,#f2f2f2);--mute:light-dark(#555,#aaa);--line:light-dark(#ddd,#333);--acc:light-dark(#b8f5d0,#1f5c3a);--accInk:light-dark(#000,#d9ffe8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+button{font:inherit;font-size:13px;min-height:36px;padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button.on{background:var(--acc);color:var(--accInk);border-color:transparent}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.banner{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:14px}
+.test{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:16px}
+.test b{font-size:20px}
+.verdict{margin-left:auto;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line)}
+.verdict.pass{background:var(--acc);color:var(--accInk);border-color:transparent}
+.assume{flex-basis:100%;font-size:13px;color:var(--mute)}
+</style>
+<div class="banner">Prototype with fictional sample content. No real company, people, or customer data.</div>
+<div class="test" aria-live="polite">
+  <span>Routed <b id="cRouted">0</b> of 3</span>
+  <span>New to me <b id="cNew">0</b></span>
+  <span class="verdict" id="verdict">Assumption not met yet</span>
+  <span class="assume">Test: the director routes at least 2 of 3 decisions from the message and marks at least 1 as New to me, without opening another tool.</span>
+</div>
+
+<style>
+.chat{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.chan{padding:10px 16px;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:16px}
+.av{width:40px;height:40px;border-radius:8px;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font-weight:700}
+.who{font-weight:700}.who span{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
+h1{font-size:18px;margin:8px 0 2px;line-height:1.25}
+h2{font-size:14px;margin:18px 0 6px;text-transform:none}
+p{margin:4px 0}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+.meta{font-size:13px;color:var(--mute);margin-top:4px}
+.meta a{color:var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--ink);margin-left:6px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.status{font-size:13px;font-weight:600;margin-top:6px}
+ul{margin:4px 0;padding-left:18px}
+.foot{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+</style>
+<div class="chat">
+  <div class="chan">Direct message · Juno</div>
+  <div class="msg">
+    <div class="av">J</div>
+    <div>
+      <div class="who">Juno <span>Mon 8:00 AM</span></div>
+      <h1>Seat Brief · Dec 14 · Holding</h1>
+
+      <h2>Bottom line</h2>
+      <p>A model swap for the AI assistant feature is moving without a Target Behavior doc, and a new summarization feature has no risk tier ahead of design review. The one thing that needs you now: confirm the disclosure labeling decision from Thursday's meeting.</p>
+
+      <h2>Decisions needed</h2>
+      <div id="decisions"></div>
+
+      <h2>Democratization</h2>
+      <p>Current stage: 2 · Top gap: feature teams can't draft eval cases without Research · Next step: pilot the quality kit with one feature PM.</p>
+
+      <h2>Logged and proposed</h2>
+      <ul>
+        <li>Roadmap tool: "Feature teams can't compare model outputs side by side" · <a href="#" style="color:var(--ink)">link</a></li>
+      </ul>
+      <div class="item" id="proposal">
+        <p>Onboarding plan · Week 1 → replace the copied partner list with Legal, Research, and the AI Platform PM.</p>
+        <div class="acts">
+          <button data-p="Accepted">Accept</button>
+          <button data-p="Rejected">Reject</button>
+        </div>
+        <div class="status" id="pStatus"></div>
+      </div>
+
+      <h2>Onboarding</h2>
+      <p>No change.</p>
+
+      <div class="foot">
+        <button disabled title="Not in prototype">Open in roadmap tool · Not in prototype</button>
+        <button disabled title="Not in prototype">Open full log · Not in prototype</button>
+        <button id="reset">Reset test</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+<script>
+{
+const D=[
+ {id:'d1',title:'Model swap for the AI assistant feature',owner:'Feature PM (adoption), Senior AI PM (release bar check)',note:'A feature PM asked me to sign off. I routed it instead: I don’t approve model changes. Gaps: no Target Behavior doc linked; the eval shows scores but no review of actual outputs.'},
+ {id:'d2',title:'Risk tier missing for the new summarization feature',owner:'Senior AI PM',note:'Design review is next week and no tier is assigned.'},
+ {id:'d3',title:'Disclosure label on AI-drafted replies, shown by default',owner:'Product director',note:'Found only in AI-generated meeting notes from Thursday.',unconf:true}
+];
+const S={};
+const box=document.getElementById('decisions');
+box.innerHTML=D.map(d=>`
+ <div class="item" id="${d.id}">
+  <p><b>${d.title}</b>${d.unconf?'<span class="tag" id="${d.id}t">Unconfirmed</span>'.replace('${d.id}',d.id):''}</p>
+  <p>${d.note}</p>
+  <div class="meta">Owner: ${d.owner} · Evidence: <a href="#">link</a></div>
+  <div class="acts">
+   <button data-d="${d.id}" data-a="route">Route to owner</button>
+   <button data-d="${d.id}" data-a="none">Not a decision</button>
+   ${d.unconf?`<button data-d="${d.id}" data-a="confirm">Confirm</button>`:''}
+   <button data-d="${d.id}" data-a="new">New to me</button>
+  </div>
+  <div class="status" id="${d.id}s"></div>
+ </div>`).join('');
+
+function render(){
+ let routed=0,nw=0;
+ for(const d of D){
+  const s=S[d.id]||{};
+  if(s.state==='route')routed++;
+  if(s.isNew)nw++;
+  const el=document.getElementById(d.id);
+  el.querySelector('[data-a=route]').classList.toggle('on',s.state==='route');
+  el.querySelector('[data-a=none]').classList.toggle('on',s.state==='none');
+  el.querySelector('[data-a=new]').classList.toggle('on',!!s.isNew);
+  el.querySelector('[data-a=new]').setAttribute('aria-pressed',!!s.isNew);
+  const parts=[];
+  if(s.state==='route')parts.push('Sent to '+d.owner.split(' (')[0]);
+  if(s.state==='none')parts.push('Marked not a decision');
+  if(s.confirmed)parts.push('Confirmed by director');
+  document.getElementById(d.id+'s').textContent=parts.join(' · ');
+  if(d.unconf){
+   const t=document.getElementById(d.id+'t');t.style.display=s.confirmed?'none':'';
+   el.querySelector('[data-a=confirm]').classList.toggle('on',!!s.confirmed);
+  }
+ }
+ document.getElementById('cRouted').textContent=routed;
+ document.getElementById('cNew').textContent=nw;
+ const v=document.getElementById('verdict'),ok=routed>=2&&nw>=1;
+ v.textContent=ok?'Assumption holds':'Assumption not met yet';
+ v.classList.toggle('pass',ok);
+}
+box.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const s=S[b.dataset.d]||(S[b.dataset.d]={});
+ const a=b.dataset.a;
+ if(a==='route'||a==='none')s.state=s.state===a?null:a;
+ if(a==='new')s.isNew=!s.isNew;
+ if(a==='confirm')s.confirmed=!s.confirmed;
+ render();
+});
+document.getElementById('proposal').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-p]');if(!b)return;
+ document.querySelectorAll('#proposal button').forEach(x=>x.classList.toggle('on',x===b));
+ document.getElementById('pStatus').textContent=b.dataset.p+' by director. Juno will not edit the plan; the owner applies it.';
+});
+document.getElementById('reset').addEventListener('click',()=>{
+ for(const k in S)delete S[k];
+ document.querySelectorAll('#proposal button').forEach(x=>x.classList.remove('on'));
+ document.getElementById('pStatus').textContent='';
+ render();
+});
+render();
+}
+</script>
+</body>
+</html>
