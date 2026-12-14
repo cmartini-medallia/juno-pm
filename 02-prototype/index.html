@@ -36,7 +36,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   <span>Routed <b id="cRouted">0</b> of 3</span>
   <span>New to me <b id="cNew">0</b></span>
   <span class="verdict" id="verdict">Assumption not met yet</span>
-  <span class="assume">Test: the director routes at least 2 of 3 decisions from the message and marks at least 1 as New to me, without opening another tool.</span>
+  <span class="assume">Test: the Senior Director routes at least 2 of 3 decisions from the message and marks at least 1 as New to me, without opening another tool.</span>
 </div>
 
 <style>
@@ -105,7 +105,7 @@ ul{margin:4px 0;padding-left:18px}
 const D=[
  {id:'d1',title:'Model swap for the AI assistant feature',owner:'Feature PM (adoption), Senior AI PM (release bar check)',note:'A feature PM asked me to sign off. I routed it instead: I don’t approve model changes. Gaps: no Target Behavior doc linked; the eval shows scores but no review of actual outputs.'},
  {id:'d2',title:'Risk tier missing for the new summarization feature',owner:'Senior AI PM',note:'Design review is next week and no tier is assigned.'},
- {id:'d3',title:'Disclosure label on AI-drafted replies, shown by default',owner:'Product director',note:'Found only in AI-generated meeting notes from Thursday.',unconf:true}
+ {id:'d3',title:'Disclosure label on AI-drafted replies, shown by default',owner:'Senior Director of Product',note:'Found only in AI-generated meeting notes from Thursday.',unconf:true}
 ];
 const S={};
 const box=document.getElementById('decisions');
@@ -137,7 +137,7 @@ function render(){
   const parts=[];
   if(s.state==='route')parts.push('Sent to '+d.owner.split(' (')[0]);
   if(s.state==='none')parts.push('Marked not a decision');
-  if(s.confirmed)parts.push('Confirmed by director');
+  if(s.confirmed)parts.push('Confirmed by Senior Director');
   document.getElementById(d.id+'s').textContent=parts.join(' · ');
   if(d.unconf){
    const t=document.getElementById(d.id+'t');t.style.display=s.confirmed?'none':'';
@@ -162,7 +162,7 @@ box.addEventListener('click',e=>{
 document.getElementById('proposal').addEventListener('click',e=>{
  const b=e.target.closest('button[data-p]');if(!b)return;
  document.querySelectorAll('#proposal button').forEach(x=>x.classList.toggle('on',x===b));
- document.getElementById('pStatus').textContent=b.dataset.p+' by director. Juno will not edit the plan; the owner applies it.';
+ document.getElementById('pStatus').textContent=b.dataset.p+' by Senior Director. Juno will not edit the plan; the owner applies it.';
 });
 document.getElementById('reset').addEventListener('click',()=>{
  for(const k in S)delete S[k];

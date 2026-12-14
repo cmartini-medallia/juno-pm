@@ -10,16 +10,16 @@ A low-fidelity, single-page prototype with fictional sample content. No real com
 
 ## What it demonstrates
 
-**The weekly Seat Brief, delivered as a chat direct message, is enough for the product director to act on decisions without opening another tool.**
+**The weekly Seat Brief, delivered as a chat direct message, is enough for the Senior Director of Product to act on decisions without opening another tool.**
 
 The brief follows the skill file's format (Bottom line, Decisions needed, Democratization, Logged and proposed, Onboarding) and shows the skill file's key rules in action:
 
 - **Juno routes, it doesn't decide.** A feature PM's request to sign off a model swap shows up as a decision routed to its owners, with the gaps Juno found (no Target Behavior doc, an eval with scores but no review of actual outputs).
-- **AI-generated meeting notes stay "Unconfirmed"** until the director confirms the decision.
+- **AI-generated meeting notes stay "Unconfirmed"** until the Senior Director confirms the decision.
 - **Juno proposes, people apply.** An onboarding plan change can be accepted or rejected; Juno never edits the plan itself.
 - **Tooling gaps are logged as problems**, not tool picks ("feature teams can't compare model outputs side by side").
 
-**Assumption under test:** the director routes at least 2 of 3 decisions from the message and marks at least 1 as "New to me," without opening another tool. A counter at the top tracks this live and shows when the assumption holds.
+**Assumption under test:** the Senior Director routes at least 2 of 3 decisions from the message and marks at least 1 as "New to me," without opening another tool. A counter at the top tracks this live and shows when the assumption holds.
 
 ## Debrief
 
